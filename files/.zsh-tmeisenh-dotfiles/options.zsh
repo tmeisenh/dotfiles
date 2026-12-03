@@ -87,6 +87,10 @@ setopt markdirs           # Add trailing / to directory names in completion
 # ----------------------
 setopt zle                  # Enable ZLE (Zsh Line Editor)
 setopt vi                   # Use vi key bindings in ZLE
+# Wait 0.25s (default 0.4s) for the next key of a multi-key sequence.
+# Shortens the pause after ; (from the ;; autosuggest-accept binding in
+# plugins.zsh) and makes Esc into vi command mode feel snappier.
+KEYTIMEOUT=25
 setopt no_sh_word_split     # Don't split words on unquoted parameter expansions
 setopt interactive_comments # Allow comments in interactive shell
 #unsetopt correct          # Don't try to correct spelling of commands
