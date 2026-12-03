@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#
+# mnamer via the official Docker image because python is terrible and needs to remain in the dumpster.
+# Only the current directory is visible to it, mounted at the same path so file names match.
+
+image=jkwill87/mnamer:2.8.0
+
+args=(--rm -it -v "$PWD:$PWD" -w "$PWD")
+
+config=~/.mnamer-v2.json
+if [[ -f $config ]]; then
+  args+=(-v "$config:/home/mnamer/.mnamer-v2.json:ro")
+fi
+
+exec docker run "${args[@]}" "$image" "$@"
