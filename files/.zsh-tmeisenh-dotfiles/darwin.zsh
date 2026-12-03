@@ -14,8 +14,6 @@ export HOMEBREW_HOME="/opt/homebrew"
 # GPG terminal pinentry support
 export GPG_TTY=$(tty)
 
-#openssl_bin=/usr/local/opt/openssl/bin # 4/2016 - Homebrew doesn't allow you to link openssl
-
 path=(
   "$HOMEBREW_HOME/bin"
   "$HOME/.codeium/windsurf/bin"
@@ -41,7 +39,7 @@ bindkey "^[[H" beginning-of-line ## home
 bindkey "^[[F" end-of-line       ## end
 
 # use vim for less and man
-VIM_LESS=$(ls -d $(brew --prefix vim)/share/vim/vim*/macros/less.sh 2>/dev/null | tail -1)
+VIM_LESS=$(command ls -d $HOMEBREW_HOME/opt/vim/share/vim/vim*/macros/less.sh 2>/dev/null | tail -1)
 if [[ -n "$VIM_LESS" ]]; then
   alias less="$VIM_LESS"
   export MANPAGER="col -b | ${VIM_LESS} -c 'set ft=man nomod nolist nofoldenable' -"
@@ -100,7 +98,7 @@ export NVM_DIR="$HOME/.nvm"
 # Lazy-load nvm - only initialize when node commands are first used
 _init_nvm() {
   unfunction nvm node npm npx _init_nvm 2>/dev/null
-  source_if_exists "$(brew --prefix nvm)/nvm.sh"
+  source_if_exists "$HOMEBREW_HOME/opt/nvm/nvm.sh"
 }
 nvm() { _init_nvm; nvm "$@" }
 node() { _init_nvm; node "$@" }

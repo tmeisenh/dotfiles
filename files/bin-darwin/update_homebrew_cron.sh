@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-source "$HOME/bin-darwin/get_homebrew_path.sh"
-export PATH=$HOMEBREW_HOME/bin:$HOMEBREW_HOME/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+# Apple Silicon only: Homebrew lives in /opt/homebrew
+export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 export NONINTERACTIVE=1
 
 if [ ! -f "$(which brew)" ]; then
