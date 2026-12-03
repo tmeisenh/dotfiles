@@ -19,6 +19,7 @@
 # NOTE: When doing `du -csh` on non-nas the output is incorrect.  The command run ssh'd into the nas reports the correct size.
 ###
 
+# Deliberately Apple-signed tools only (/usr/bin/rsync is Apple's openrsync):
 export PATH=/usr/local/bin:/usr/bin:/bin
 MYHOME="/Users/travis"
 command="${MYHOME}/git/linux-timemachine/timemachine"
