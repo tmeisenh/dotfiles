@@ -16,6 +16,7 @@ export GPG_TTY=$(tty)
 
 path=(
   "$HOMEBREW_HOME/bin"
+  "$HOMEBREW_HOME/sbin"
   "$HOME/.codeium/windsurf/bin"
   "$path[@]"
 )
