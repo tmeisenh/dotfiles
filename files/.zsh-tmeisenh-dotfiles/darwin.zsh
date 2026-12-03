@@ -106,8 +106,6 @@ node() { _init_nvm; node "$@" }
 npm() { _init_nvm; npm "$@" }
 npx() { _init_nvm; npx "$@" }
 
-export GTAGSLABEL=pygments
-export EMACS_USER_DIRECTORY=$HOME/.emacs.d
 
 # direnv - auto-load .envrc files per directory
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
