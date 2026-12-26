@@ -10,7 +10,7 @@ if ! command -v brew >/dev/null; then
 fi
 
 echo "Starting at $(date)"
-brew update && brew upgrade
+brew update && brew upgrade --yes
 brew cleanup
 brew autoremove
 brew doctor
