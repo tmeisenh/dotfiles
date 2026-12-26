@@ -1,0 +1,53 @@
+#!/bin/zsh
+# flac2alac — make Apple Lossless (.m4a) copies of FLAC files so Music can import them.
+#
+#   flac2alac <folder> [<folder> ...]
+#
+# For every .flac in the folder (and any subfolders, e.g. CD1/CD2), writes an
+# .m4a with the same name right next to it. Keeps tags and cover art (embedded
+# art, or cover.jpg / folder.jpg / front.jpg in its folder or the one above). Each copy is
+# checked against its FLAC: if the audio isn't identical, the copy is deleted.
+# FLACs are never changed. Songs that already have an .m4a are skipped.
+# Then drag the folder into Music: it ignores the FLACs and imports the .m4a's.
+
+emulate -L zsh
+setopt null_glob extended_glob
+
+if (( $# == 0 )); then
+  print "usage: flac2alac <folder> [<folder> ...]"; exit 1
+fi
+for tool in ffmpeg ffprobe; do
+  command -v $tool >/dev/null || { print "needs $tool (brew install ffmpeg)"; exit 1 }
+done
+
+audio_md5() { ffmpeg -v error -nostdin -i "$1" -map 0:a:0 -c:a pcm_s32le -f md5 - 2>/dev/null }
+
+ok=0 skipped=0 bad=0
+for dir in "$@"; do
+  [[ -d $dir ]] || { print "not a folder: $dir"; bad=$((bad+1)); continue }
+  for f in "$dir"/**/*.(#i)flac; do
+    out="${f%.*}.m4a"
+    if [[ -e $out ]]; then
+      skipped=$((skipped+1)); continue
+    fi
+    here=${f:h}
+    cover=( "$here"/(#i)(cover|folder|front).(jpg|jpeg|png) "${here:h}"/(#i)(cover|folder|front).(jpg|jpeg|png) )
+    if ffprobe -v error -select_streams v -show_entries stream=index -of csv=p=0 "$f" | grep -q .; then
+      art=( -map 0:v:0 -c:v copy -disposition:v attached_pic )
+      inputs=( -i "$f" )
+    elif (( ${#cover} )); then
+      art=( -map 1:v:0 -c:v copy -disposition:v attached_pic )
+      inputs=( -i "$f" -i "${cover[1]}" )
+    else
+      art=(); inputs=( -i "$f" )
+    fi
+    if ffmpeg -v error -nostdin -n $inputs -map 0:a:0 -c:a alac $art -map_metadata 0 "$out" \
+       && src_md5=$(audio_md5 "$f") && [[ -n $src_md5 && $src_md5 == $(audio_md5 "$out") ]]; then
+      print "ok    ${f#$dir/}"; ok=$((ok+1))
+    else
+      print "FAIL  ${f#$dir/}"; rm -f "$out"; bad=$((bad+1))
+    fi
+  done
+done
+print "\n$ok converted, $skipped already done, $bad failed"
+(( bad == 0 ))
