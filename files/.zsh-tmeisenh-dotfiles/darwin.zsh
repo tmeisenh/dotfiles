@@ -96,9 +96,15 @@ irb() { rbenv; command irb "$@" }
 export NVM_DIR="$HOME/.nvm"
 [[ -d "$NVM_DIR" ]] || mkdir -p "$NVM_DIR"
 
+# nvm keeps ~/.nvm/current pointed at the active node; on PATH so non-shell callers (e.g. Claude hooks) find node
+export NVM_SYMLINK_CURRENT=true
+path=("$NVM_DIR/current/bin" $path)
+
 # Lazy-load nvm - only initialize when node commands are first used
 _init_nvm() {
   unfunction nvm node npm npx _init_nvm 2>/dev/null
+  # nvm skips the default alias if it finds a node of its own already on PATH
+  path=(${path:#$NVM_DIR/current/bin})
   source_if_exists "$HOMEBREW_HOME/opt/nvm/nvm.sh"
 }
 nvm() { _init_nvm; nvm "$@" }
