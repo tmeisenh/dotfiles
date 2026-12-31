@@ -68,35 +68,11 @@ function launchd_mylist() {
   launchctl list | grep indexoutofbounds
 }
 
-# Lazy-load rbenv - only initialize when ruby commands are first used
-_init_rbenv() {
-  unfunction rbenv ruby gem bundle irb _init_rbenv 2>/dev/null
-  eval "$(command rbenv init - zsh)"
-}
-rbenv() { _init_rbenv; rbenv "$@" }
-ruby() { _init_rbenv; ruby "$@" }
-gem() { _init_rbenv; gem "$@" }
-bundle() { _init_rbenv; bundle "$@" }
-irb() { _init_rbenv; irb "$@" }
+command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
+
 export NVM_DIR="$HOME/.nvm"
 [[ -d "$NVM_DIR" ]] || mkdir -p "$NVM_DIR"
-
-# nvm keeps ~/.nvm/current pointed at the active node; on PATH so non-shell callers (e.g. Claude hooks) find node
-export NVM_SYMLINK_CURRENT=true
-path=("$NVM_DIR/current/bin" $path)
-
-# Lazy-load nvm - only initialize when node commands are first used
-_init_nvm() {
-  unfunction nvm node npm npx _init_nvm 2>/dev/null
-  # nvm skips the default alias if it finds a node of its own already on PATH
-  path=(${path:#$NVM_DIR/current/bin})
-  source_if_exists "$HOMEBREW_HOME/opt/nvm/nvm.sh"
-}
-nvm() { _init_nvm; nvm "$@" }
-node() { _init_nvm; node "$@" }
-npm() { _init_nvm; npm "$@" }
-npx() { _init_nvm; npx "$@" }
-
+source_if_exists "$HOMEBREW_HOME/opt/nvm/nvm.sh"
 
 # direnv - auto-load .envrc files per directory
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
