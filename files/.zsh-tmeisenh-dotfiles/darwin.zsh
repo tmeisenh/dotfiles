@@ -46,14 +46,6 @@ if [[ -n "$VIM_LESS" ]]; then
   export MANPAGER="col -b | ${VIM_LESS} -c 'set ft=man nomod nolist nofoldenable' -"
 fi
 
-alias ctags-objc="ctags --languages=objectivec --langmap=objectivec:.h.m"
-
-
-# opens any workspace in the current working directory
-function openws() {
-  find . -type d -name "*.xcworkspace" -exec open {} \;
-}
-
 function clean_derived_data() {
   rm -rf ~/Library/Developer/Xcode/DerivedData
 }

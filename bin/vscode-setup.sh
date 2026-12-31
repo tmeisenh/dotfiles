@@ -17,9 +17,6 @@ EXTENSION=(
     dbaeumer.vscode-eslint
     eamodio.gitlens
     EditorConfig.EditorConfig
-    Equinusocio.vsc-community-material-theme
-    Equinusocio.vsc-material-theme
-    equinusocio.vsc-material-theme-icons
     esbenp.prettier-vscode
     foxundermoon.shell-format
     hashicorp.terraform
@@ -66,4 +63,3 @@ for e in "${EXTENSION[@]}"; do
     code --install-extension "$e"
 done
 echo "Done installing extensions.  Check that all extensions are enabled (some aren't for whatever reason)."
-echo "If installing for the first time, configure the spacemacs keybindings in vscode 'VSpaceCode: Configure Default Settings and Keybindings'"

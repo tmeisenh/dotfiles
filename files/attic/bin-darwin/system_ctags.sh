@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # updates system ctags file
+#
+# Used with ../.ctags, plus:
+#   darwin.zsh:      alias ctags-objc="ctags --languages=objectivec --langmap=objectivec:.h.m"
+#   myfiletypes.vim: autocmd BufNewFile,BufRead *.h,*.m set tags+=~/git/global-objc-tags
 
 cd /System/Library/Frameworks || exit
 

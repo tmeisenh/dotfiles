@@ -25,15 +25,9 @@
   "editor.snippetSuggestions": "top",
   "workbench.editor.enablePreviewFromQuickOpen": false,
   "workbench.editor.enablePreview": false,
-  "tslint.autoFixOnSave": true,
   "terminal.integrated.fontFamily": "Source Code Pro, Menlo, Monaco, 'Courier New', monospace",
   "terminal.integrated.fontSize": 12,
   "terminal.integrated.cursorStyle": "line",
-  "terminal.integrated.profiles.osx": {
-    "travis": {
-      "path": "~/bin/tmux-from-here.sh",
-    },
-  },
   "terminal.integrated.defaultProfile.osx": "zsh",
   "search.exclude": {
     "**/node_modules": true,
@@ -69,7 +63,7 @@
   "references.preferredLocation": "view",
   "editor.gotoLocation.multipleDefinitions": "goto",
   "editor.gotoLocation.multipleImplementations": "goto",
-  "typescript.preferences.importModuleSpecifier": "relative",
+  "js/ts.preferences.importModuleSpecifier": "relative",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[html]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -165,80 +159,12 @@
     "verifone",
     "xread",
   ],
-  "typescript.tsserver.log": "off",
-  "typescript.tsserver.maxTsServerMemory": 4092,
-  "workbench.colorTheme": "Material Theme Darker",
+  "js/ts.tsserver.maxMemory": 4092,
   "editor.codeLens": true,
   "prettier.singleQuote": true,
   "workbench.startupEditor": "none",
   "vim.easymotion": true,
   "vim.useSystemClipboard": true,
-  "vim.normalModeKeyBindingsNonRecursive": [
-    {
-      "before": ["<space>"],
-      "commands": ["vspacecode.space"],
-    },
-    {
-      "before": [","],
-      "commands": [
-        "vspacecode.space",
-        {
-          "command": "whichkey.triggerKey",
-          "args": "m",
-        },
-      ],
-    },
-  ],
-  "vim.visualModeKeyBindingsNonRecursive": [
-    {
-      "before": ["<space>"],
-      "commands": ["vspacecode.space"],
-    },
-    {
-      "before": [","],
-      "commands": [
-        "vspacecode.space",
-        {
-          "command": "whichkey.triggerKey",
-          "args": "m",
-        },
-      ],
-    },
-  ],
-  // space code over-rides
-  "vspacecode.bindingOverrides": [
-    {
-      "keys": "f.f",
-      "name": "Open file/folder",
-      "type": "command",
-      "command": "workbench.action.quickOpen",
-    },
-    {
-      "keys": "j.d",
-      "name": "Jump to def.",
-      "type": "command",
-      "command": "editor.action.goToDeclaration",
-    },
-    {
-      "keys": "p.t",
-      "name": "Toggle tree/explorer view",
-      "type": "conditional",
-      "bindings": [
-        {
-          "key": "",
-          "name": "Show explorer view",
-          "type": "command",
-          "command": "workbench.view.explorer",
-        },
-        {
-          "key": "when:sideBarVisible && explorerViewletVisible",
-          "name": "Hide side bar",
-          "type": "command",
-          "command": "workbench.action.toggleSidebarVisibility",
-        },
-      ],
-    },
-  ],
   "json.maxItemsComputed": 5000000,
   "editor.tabSize": 8,
   "editor.lineNumbers": "on",
@@ -266,11 +192,7 @@
     "editor.defaultFormatter": "foxundermoon.shell-format",
   },
   "explorer.confirmDragAndDrop": false,
-  "[sql]": {
-    "editor.defaultFormatter": "mtxr.sqltools",
-  },
-  "javascript.updateImportsOnFileMove.enabled": "always",
-  "typescript.updateImportsOnFileMove.enabled": "always",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
   "makefile.configureOnOpen": true,
   "[ignore]": {
     "editor.defaultFormatter": "foxundermoon.shell-format",
