@@ -68,7 +68,7 @@ function launchd_mylist() {
   launchctl list | grep indexoutofbounds
 }
 
-command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
+command -v rbenv >/dev/null && eval "$(rbenv init - --no-rehash zsh)"
 
 export NVM_DIR="$HOME/.nvm"
 [[ -d "$NVM_DIR" ]] || mkdir -p "$NVM_DIR"
