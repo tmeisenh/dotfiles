@@ -9,7 +9,7 @@ install_brew() {
   ret=$?
   if [ $ret -ne 0 ]; then
     echo "Homebrew not found, trying to install..."
-    curl --fail --silent --show-error --location https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh
+    /bin/bash -c "$(curl --fail --silent --show-error --location https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   else
     echo "Homebrew found"
   fi

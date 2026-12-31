@@ -54,6 +54,8 @@ EXTENSION=(
     yzhang.markdown-all-in-one
 )
 
+command -v code >/dev/null || { echo "'code' is not on PATH, leaving extensions alone" >&2; exit 1; }
+
 echo "Removing all old extensions"
 rm -rf ~/.vscode/extensions
 
