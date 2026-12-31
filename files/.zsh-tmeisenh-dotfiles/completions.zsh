@@ -69,7 +69,7 @@ zstyle ':completion:*:options' description 'yes'
 zstyle ':completion:*:options' auto-description '%d'
 
 # Completion caching
-zstyle ':completion:*' use-cache 1 cache-path $ZSHCACHEDIR
+zstyle ':completion:*' use-cache yes
 
 # Auto-detect newly installed commands
 zstyle ':completion:*' rehash true
