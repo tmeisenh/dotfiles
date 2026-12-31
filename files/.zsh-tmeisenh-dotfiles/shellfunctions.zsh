@@ -83,7 +83,7 @@ ssh-automate-login() {
   fi
 
   echo "Copying public key to $remote_host..."
-  ssh-copy-id -i "${key_path}.pub" "$remote_host"
+  ssh-copy-id -i "${key_path}.pub" "$remote_host" || return 1
 
   echo "Done! You should now be able to connect without a password."
   echo "Try: ssh $remote_host"
@@ -115,7 +115,7 @@ delete_remote_git_tag() {
   local remote="${2:-origin}"
   
   # Delete local tag
-  git tag -d "$tag_name" && \
+  git tag -d "$tag_name"
   # Delete remote tag
   git push "$remote" ":refs/tags/$tag_name"
 }
