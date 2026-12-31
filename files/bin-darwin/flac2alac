@@ -27,6 +27,7 @@ for dir in "$@"; do
   [[ -d $dir ]] || { print "not a folder: $dir"; bad=$((bad+1)); continue }
   for f in "$dir"/**/*.(#i)flac; do
     out="${f%.*}.m4a"
+    tmp="$out.partial" # renamed only once verified, so an interrupted run can't pass as done
     if [[ -e $out ]]; then
       skipped=$((skipped+1)); continue
     fi
@@ -41,11 +42,12 @@ for dir in "$@"; do
     else
       art=(); inputs=( -i "$f" )
     fi
-    if ffmpeg -v error -nostdin -n $inputs -map 0:a:0 -c:a alac $art -map_metadata 0 "$out" \
-       && src_md5=$(audio_md5 "$f") && [[ -n $src_md5 && $src_md5 == $(audio_md5 "$out") ]]; then
+    if ffmpeg -v error -nostdin -y $inputs -map 0:a:0 -c:a alac $art -map_metadata 0 -f ipod "$tmp" \
+       && src_md5=$(audio_md5 "$f") && [[ -n $src_md5 && $src_md5 == $(audio_md5 "$tmp") ]] \
+       && mv "$tmp" "$out"; then
       print "ok    ${f#$dir/}"; ok=$((ok+1))
     else
-      print "FAIL  ${f#$dir/}"; rm -f "$out"; bad=$((bad+1))
+      print "FAIL  ${f#$dir/}"; rm -f "$tmp"; bad=$((bad+1))
     fi
   done
 done

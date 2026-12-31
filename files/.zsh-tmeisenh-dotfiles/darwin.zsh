@@ -76,23 +76,16 @@ function launchd_mylist() {
   launchctl list | grep indexoutofbounds
 }
 
-## adds java
-export JAVA_HOME="$HOMEBREW_HOME/opt/openjdk@21"
-path=(
-  "$JAVA_HOME/bin"
-  "$path[@]"
-)
-
 # Lazy-load rbenv - only initialize when ruby commands are first used
-rbenv() {
-  unfunction rbenv ruby gem bundle irb
-  eval "$(command rbenv init -)"
-  rbenv "$@"
+_init_rbenv() {
+  unfunction rbenv ruby gem bundle irb _init_rbenv 2>/dev/null
+  eval "$(command rbenv init - zsh)"
 }
-ruby() { rbenv; command ruby "$@" }
-gem() { rbenv; command gem "$@" }
-bundle() { rbenv; command bundle "$@" }
-irb() { rbenv; command irb "$@" }
+rbenv() { _init_rbenv; rbenv "$@" }
+ruby() { _init_rbenv; ruby "$@" }
+gem() { _init_rbenv; gem "$@" }
+bundle() { _init_rbenv; bundle "$@" }
+irb() { _init_rbenv; irb "$@" }
 export NVM_DIR="$HOME/.nvm"
 [[ -d "$NVM_DIR" ]] || mkdir -p "$NVM_DIR"
 

@@ -45,9 +45,10 @@ echo "Scanning for git repositories in: $INPUT_DIR"
 echo "Output directory: $OUTPUT_DIR"
 echo ""
 
+failed=0
 # Find all git repositories (directories containing .git)
 # -prune stops find from descending into each .git directory
-find "$INPUT_DIR" -type d -name ".git" -prune | while read -r git_dir; do
+while read -r git_dir; do
     repo_dir="$(dirname "$git_dir")"
 
     # Get the relative path from input dir
@@ -63,13 +64,20 @@ find "$INPUT_DIR" -type d -name ".git" -prune | while read -r git_dir; do
 
     echo "Bundling: $rel_path"
 
+    if refs="$(git -C "$repo_dir" for-each-ref --count=1)" && [[ -z "$refs" ]]; then
+        echo "  -> Skipped: empty repo"
+        continue
+    fi
+
     # Create the bundle with all refs
-    if git -C "$repo_dir" bundle create "$bundle_file" --all 2>/dev/null; then
+    if git -C "$repo_dir" bundle create --quiet "$bundle_file" --all; then
         echo "  -> Created: $bundle_file"
     else
-        echo "  -> Warning: Failed to bundle (may be empty repo): $rel_path"
+        echo "  -> FAILED: $rel_path" >&2
+        failed=$((failed + 1))
     fi
-done
+done < <(find "$INPUT_DIR" -type d -name ".git" -prune)
 
 echo ""
+(( failed == 0 )) || { echo "$failed repo(s) failed to bundle" >&2; exit 1; }
 echo "Done!"

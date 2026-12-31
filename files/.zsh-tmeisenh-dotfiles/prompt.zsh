@@ -12,7 +12,8 @@ function prompt_tmeisenh_precmd() {
 }
 
 function prompt_tmeisenh_preexec() {
-  print -Pn "\033]0;%n@%m%#  <$1>  %W :: %T\a"
+  # Never prompt-expand $1: with prompt_subst that would run any $(...) in the typed command
+  print -rn -- $'\033]0;'"${(%):-%n@%m%#}  <$1>  ${(%):-%W :: %T}"$'\a'
 }
 
 function prompt_char() {

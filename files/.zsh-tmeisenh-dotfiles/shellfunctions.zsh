@@ -9,7 +9,7 @@
 # Usage: killport <port number>
 # Description: kills the process listening on the given port
 killport() {
-  local pids=$(lsof -t -i :"$1" 2>/dev/null)
+  local pids=$(lsof -t -iTCP:"$1" -sTCP:LISTEN 2>/dev/null)
   
   if [[ -n "$pids" ]]; then
     echo "Killing processes on port $1: $pids"
@@ -131,7 +131,12 @@ strip_spaces_from_files() {
 
 normalize_filename() {
   local file="$1"
-  local new_name="${file// /_}"
-  
-  [[ "$file" != "$new_name" ]] && mv -f "$file" "$new_name"
+  local new_name="${file:h}/${${file:t}// /_}"
+
+  [[ "${file:t}" == *" "* ]] || return 0
+  if [[ -e "$new_name" ]]; then
+    echo "Skipping '$file': '$new_name' already exists" >&2
+    return 1
+  fi
+  mv -- "$file" "$new_name"
 }
